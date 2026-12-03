@@ -1,84 +1,107 @@
+
 * {
   box-sizing: border-box;
 }
+
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
   max-width: 600px;
   margin: 0 auto;
   padding: 20px 16px;
-  background-color: #f9f9f9;
+  background: #f9f9f9;
   color: #333;
 }
+
 h2 {
   font-size: 1.5rem;
   text-align: center;
-  margin-top: 10px;
-  margin-bottom: 20px;
+  margin: 10px 0 20px;
 }
+
+h3 {
+  font-size: 1.2rem;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 8px;
+  margin-top: 24px;
+}
+
 .card {
-  background: #ffffff;
+  background: #fff;
   padding: 20px;
   border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  position: relative;
+  box-shadow: 0 4px 12px rgba(0,0,0,.08);
 }
+
+.hidden {
+  display: none !important;
+}
+
 .input-group {
   display: flex;
   flex-direction: column;
   gap: 10px;
   margin-bottom: 16px;
 }
-@media (min-width: 480px) {
-  .input-group {
-    flex-direction: row;
-  }
-}
-input[type="text"], input[type="number"] {
+
+input[type="text"],
+input[type="number"] {
   width: 100%;
+  min-width: 0;
   padding: 10px 12px;
   font-size: 1rem;
   border: 2px solid #ccc;
   border-radius: 8px;
   outline: none;
 }
-input[type="text"]:focus, input[type="number"]:focus {
+
+input:focus {
   border-color: #007bff;
 }
+
 button {
   padding: 14px 20px;
   font-size: 1.1rem;
   font-weight: bold;
   color: #fff;
-  background-color: #007bff;
+  background: #007bff;
   border: none;
   border-radius: 8px;
   cursor: pointer;
   touch-action: manipulation;
+  transition: background .15s, opacity .15s;
 }
+
 button:active {
-  background-color: #0056b3;
+  filter: brightness(.85);
 }
+
 button:disabled {
-  background-color: #ccc !important;
-  background-image: none !important;
+  background: #ccc !important;
   cursor: not-allowed;
+  opacity: .7;
 }
+
+.full-btn {
+  width: 100%;
+}
+
 .start-btn {
-  background-color: #28a745;
+  background: #28a745;
   width: 100%;
   margin-top: 20px;
 }
-.start-btn:active {
-  background-color: #1e7e34;
+
+.start-btn:hover {
+  background: #218838;
 }
+
 .clear-btn {
-  background-color: #6c757d;
+  background: #6c757d;
   width: 100%;
   margin-top: 10px;
 }
-.clear-btn:active {
-  background-color: #545b62;
-}
+
 .message {
   color: #d9534f;
   font-size: 1rem;
@@ -86,49 +109,58 @@ button:disabled {
   min-height: 24px;
   margin-bottom: 12px;
 }
-h3 {
-  font-size: 1.2rem;
-  border-bottom: 2px solid #eee;
-  padding-bottom: 8px;
-  margin-top: 24px;
-}
-ol, ul {
+
+ol,
+ul {
   padding-left: 28px;
   margin: 0;
 }
+
 li {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: bold;
   padding: 8px 0;
   border-bottom: 1px solid #f0f0f0;
-  word-break: break-all;
+  overflow-wrap: anywhere;
 }
-.hidden {
-  display: none !important;
-}
+
+/* プレイヤー表示 */
+
 .current-player {
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   text-align: center;
   margin-bottom: 16px;
-  background-color: #e9ecef;
+  background: #e9ecef;
   padding: 12px;
   border-radius: 8px;
   font-weight: bold;
 }
+
+#targetPlayerName,
+#dicePlayerName {
+  color: #007bff;
+}
+
+#dicePlayerClub {
+  color: #555;
+}
+
 .turn-badge {
   display: block;
-  font-size: 0.9rem;
+  font-size: .9rem;
   color: #6c757d;
   margin-bottom: 4px;
 }
 
-/* 部活選択ラジオボタン */
+/* 部活選択 */
+
 .club-options {
   display: flex;
   flex-direction: column;
   gap: 10px;
   margin-bottom: 20px;
 }
+
 .club-option-label {
   display: flex;
   align-items: center;
@@ -136,158 +168,184 @@ li {
   border: 2px solid #e0e0e0;
   border-radius: 8px;
   cursor: pointer;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: bold;
-  transition: all 0.2s ease;
+  transition: all .2s ease;
 }
+
 .club-option-label:hover {
-  background-color: #f0f7ff;
+  background: #f0f7ff;
   border-color: #007bff;
 }
+
 .club-option-label input[type="radio"] {
+  flex-shrink: 0;
   margin-right: 12px;
   width: 18px;
   height: 18px;
   accent-color: #007bff;
 }
 
-/* パラメーター表示 */
-.status-container {
-  background-color: #f8f9fa;
-  border: 1px solid #e9ecef;
-  border-radius: 10px;
-  padding: 16px;
-  margin-bottom: 20px;
-}
-.status-item {
-  margin-bottom: 16px;
-}
-.status-item:last-child {
-  margin-bottom: 0;
-}
-.status-label {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-weight: bold;
-  font-size: 0.95rem;
-  margin-bottom: 6px;
-}
+/* ルール説明 */
 
-/* 手動ポイント調整コントロール */
-.point-ctrl-area {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 6px;
-}
-.ctrl-btn {
-  padding: 6px 12px;
-  font-size: 0.85rem;
-  border-radius: 6px;
-  border: none;
-  font-weight: bold;
-  color: #fff;
-  cursor: pointer;
-}
-.ctrl-btn-plus {
-  background-color: #28a745;
-}
-.ctrl-btn-plus:active {
-  background-color: #1e7e34;
-}
-.ctrl-btn-minus {
-  background-color: #dc3545;
-}
-.ctrl-btn-minus:active {
-  background-color: #bd2130;
-}
-.set-btn {
-  background-color: #007bff;
-  padding: 6px 12px;
-  font-size: 0.85rem;
-  border-radius: 6px;
-  border: none;
-  font-weight: bold;
-  color: #fff;
-  cursor: pointer;
-}
-.set-btn:active {
-  background-color: #0056b3;
-}
-
-.progress-bar-bg {
-  width: 100%;
-  height: 16px;
-  background-color: #e0e0e0;
-  border-radius: 8px;
-  overflow: hidden;
-  margin-top: 6px;
-}
-.progress-bar-fill {
-  height: 100%;
-  width: 0%;
-  transition: width 0.3s ease;
-}
-.progress-bar-fill.affection {
-  background-color: #ff9800;
-}
-.progress-bar-fill.study {
-  background-color: #28a745;
-}
-
-/* ルール・部活効果一覧ボックス（常時表示用） */
 .club-info-box {
-  background-color: #fff8e1;
+  background: #fff8e1;
   border: 1px solid #ffe082;
   border-radius: 10px;
   padding: 14px;
   margin-bottom: 20px;
-  font-size: 0.9rem;
+  font-size: .9rem;
   line-height: 1.5;
 }
+
 .club-info-box h4 {
-  margin: 0 0 8px 0;
+  margin: 0 0 8px;
   font-size: 1rem;
   color: #b78103;
   border-bottom: 1px dashed #ffe082;
   padding-bottom: 4px;
 }
+
 .club-info-list {
   margin: 0;
   padding-left: 20px;
 }
+
 .club-info-list li {
-  font-size: 0.85rem;
+  font-size: .85rem;
   font-weight: normal;
   padding: 3px 0;
-  border-bottom: none;
+  border: none;
 }
 
-/* 確率表示ボックス（常時） */
+/* パラメーター */
+
+.status-container {
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.status-item {
+  margin-bottom: 16px;
+}
+
+.status-item:last-child {
+  margin-bottom: 0;
+}
+
+.status-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  font-size: .95rem;
+  margin-bottom: 6px;
+}
+
+.affection-label {
+  color: #d97706;
+}
+
+.study-label {
+  color: #28a745;
+}
+
+/* ポイント調整 */
+
+.point-ctrl-area {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.point-ctrl-area input {
+  flex: 1;
+  max-width: 110px;
+  padding: 7px;
+  font-size: .9rem;
+}
+
+.ctrl-btn,
+.set-btn {
+  padding: 7px 11px;
+  font-size: .85rem;
+  border-radius: 6px;
+  border: none;
+  font-weight: bold;
+  color: #fff;
+}
+
+.ctrl-btn-plus {
+  background: #28a745;
+}
+
+.ctrl-btn-minus {
+  background: #dc3545;
+}
+
+.set-btn {
+  background: #007bff;
+}
+
+/* ゲージ */
+
+.progress-bar-bg {
+  width: 100%;
+  height: 16px;
+  background: #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  transition: width .3s ease;
+}
+
+.progress-bar-fill.affection {
+  background: #ff9800;
+}
+
+.progress-bar-fill.study {
+  background: #28a745;
+}
+
+/* サイコロ確率 */
+
 .dice-probability-box {
-  background-color: #e7f1ff;
+  background: #e7f1ff;
   border: 1px solid #b6d4fe;
   border-radius: 8px;
   padding: 10px;
   margin-bottom: 16px;
   text-align: center;
-  font-size: 0.9rem;
+  font-size: .85rem;
   color: #084298;
-}
-.dice-probability-box span {
-  display: inline-block;
-  margin: 0 4px;
-  font-weight: bold;
+  line-height: 1.8;
 }
 
-/* サイコロエリア */
+#probText {
+  display: block;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+/* サイコロ */
+
 .dice-area {
   text-align: center;
-  margin: 10px 0 10px 0;
+  margin: 10px 0;
 }
+
 .dice-box {
-  display: inline-flex;
+  display: flex;
   justify-content: center;
   align-items: center;
   width: 100px;
@@ -295,85 +353,55 @@ li {
   font-size: 3rem;
   font-weight: bold;
   color: #333;
-  background-color: #ffffff;
+  background: #fff;
   border: 4px solid #333;
   border-radius: 16px;
   box-shadow: 0 6px 0 #333;
-  margin-bottom: 16px;
+  margin: 0 auto 16px;
 }
+
 .roll-btn {
   width: 100%;
-  background-color: #ff9800;
+  background: #ff9800;
   font-size: 1.3rem;
 }
-.roll-btn:active {
-  background-color: #e68a00;
-}
 
-/* ゴールボタン */
 .goal-btn {
   width: 100%;
-  background: linear-gradient(135deg, #ffd700 0%, #ffa500 100%);
+  background: linear-gradient(135deg, #ffd700, #ffa500);
   color: #5a3d00;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+  text-shadow: 0 1px rgba(255,255,255,.5);
   font-size: 1.3rem;
   margin-top: 10px;
-  box-shadow: 0 4px 10px rgba(212, 175, 55, 0.4);
+  box-shadow: 0 4px 10px rgba(212,175,55,.4);
   border: 1px solid #e6b800;
 }
-.goal-btn:active {
-  background: linear-gradient(135deg, #e6c200 0%, #e69500 100%);
-}
 
-/* 留年ボタン (濃い緑色) */
-.repeat-btn {
-  width: 100%;
-  background-color: #145a32;
-  color: #ffffff;
-  font-size: 1.2rem;
-  margin-top: 10px;
-  border: 1px solid #0e3d22;
-  box-shadow: 0 4px 10px rgba(20, 90, 50, 0.3);
-}
-.repeat-btn:hover {
-  background-color: #0e3d22;
-}
-.repeat-btn:active {
-  background-color: #092716;
-}
-
-/* 退部ボタン (暗い赤/えんじ色) */
 .leave-club-btn {
   width: 100%;
-  background-color: #721c24;
-  color: #ffffff;
+  background: #721c24;
   font-size: 1.2rem;
   margin-top: 10px;
   border: 1px solid #491217;
-  box-shadow: 0 4px 10px rgba(114, 28, 36, 0.3);
-}
-.leave-club-btn:hover {
-  background-color: #491217;
-}
-.leave-club-btn:active {
-  background-color: #2c0b0e;
+  box-shadow: 0 4px 10px rgba(114,28,36,.3);
 }
 
-/* ターン終了ボタン (青紫系) */
+.repeat-btn {
+  width: 100%;
+  background: #145a32;
+  font-size: 1.2rem;
+  margin-top: 10px;
+  border: 1px solid #0e3d22;
+  box-shadow: 0 4px 10px rgba(20,90,50,.3);
+}
+
 .end-turn-btn {
   width: 100%;
-  background-color: #6f42c1;
-  color: #ffffff;
+  background: #6f42c1;
   font-size: 1.3rem;
   margin-top: 10px;
   border: 1px solid #5a32a3;
-  box-shadow: 0 4px 10px rgba(111, 66, 193, 0.3);
-}
-.end-turn-btn:hover {
-  background-color: #5a32a3;
-}
-.end-turn-btn:active {
-  background-color: #482585;
+  box-shadow: 0 4px 10px rgba(111,66,193,.3);
 }
 
 .dice-result-msg {
@@ -383,78 +411,159 @@ li {
   margin-top: 12px;
   min-height: 40px;
   text-align: center;
-  line-height: 1.4;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
-/* モーダル共通スタイル */
+.success-text {
+  color: #28a745;
+}
+
+.error-text {
+  color: #d9534f;
+}
+
+/* モーダル */
+
 .modal-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0,0,0,.6);
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 16px;
   z-index: 1000;
+  overflow-y: auto;
 }
+
 .modal-content {
-  background: #ffffff;
+  background: #fff;
   padding: 24px;
   border-radius: 12px;
   max-width: 500px;
   width: 100%;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 24px rgba(0,0,0,.2);
 }
+
+.modal-title {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
 .quiz-question {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: bold;
   margin-bottom: 16px;
-  line-height: 1.4;
+  line-height: 1.5;
 }
+
 .quiz-options {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
+
 .quiz-option-btn {
-  background-color: #f8f9fa;
+  background: #f8f9fa;
   color: #333;
   border: 2px solid #007bff;
   text-align: left;
   padding: 12px 16px;
   font-size: 1rem;
-  transition: background-color 0.2s;
-}
-.quiz-option-btn:hover {
-  background-color: #e7f1ff;
+  line-height: 1.5;
 }
 
-/* 最終結果発表用 */
+.quiz-option-btn:hover {
+  background: #e7f1ff;
+}
+
+/* 最終結果 */
+
 .winner-title {
   text-align: center;
   color: #d97706;
   font-size: 1.6rem;
   margin-bottom: 10px;
 }
+
 .winner-name {
   text-align: center;
-  font-size: 1.8rem;
+  font-size: 1.5rem;
   font-weight: bold;
   color: #28a745;
   margin-bottom: 16px;
+  overflow-wrap: anywhere;
 }
+
+.score-heading {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
 .final-score-list {
-  list-style: none;
-  padding: 0;
   margin-bottom: 20px;
 }
+
 .final-score-item {
   display: flex;
   justify-content: space-between;
-  padding: 8px 0;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 0;
   border-bottom: 1px solid #eee;
-  font-size: 1.05rem;
+  font-size: .95rem;
+}
+
+.final-score-item span:last-child {
+  text-align: right;
+  font-weight: bold;
+}
+
+/* スマートフォン対応 */
+
+@media (min-width: 480px) {
+  .input-group {
+    flex-direction: row;
+  }
+
+  .input-group input {
+    flex: 1;
+  }
+
+  .input-group button {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  body {
+    padding: 10px 8px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .point-ctrl-area {
+    gap: 4px;
+  }
+
+  .point-ctrl-area input {
+    max-width: 90px;
+  }
+
+  .ctrl-btn,
+  .set-btn {
+    padding: 7px 8px;
+  }
+
+  .final-score-item {
+    font-size: .85rem;
+  }
 }
